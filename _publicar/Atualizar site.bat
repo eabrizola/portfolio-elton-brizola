@@ -22,12 +22,13 @@ echo.
 echo [3/3] Enviando para o GitHub...
 git add -A
 git diff --cached --quiet
-if not errorlevel 1 (
-  echo Nada novo para publicar. O site ja esta atualizado.
-  goto fim
+if errorlevel 1 (
+  git commit -m "Atualizacao do site %date% %time:~0,5%"
+  if errorlevel 1 goto erro
+) else (
+  echo Nenhuma alteracao nova nos arquivos.
 )
-git commit -m "Atualizacao do site %date% %time:~0,5%"
-if errorlevel 1 goto erro
+rem Envia sempre, assim um envio que falhou antes e refeito agora
 git push
 if errorlevel 1 goto erro
 
