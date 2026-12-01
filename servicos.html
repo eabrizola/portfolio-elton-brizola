@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serviços — Elton Brizola</title>
+  <meta name="description" content="Páginas web, ilustração em bico de pena e xilogravura sob encomenda, em Castro e Ponta Grossa (PR).">
+  <meta name="author" content="Elton Andrade Brizola">
+
+  <!-- Open Graph (pré-visualização ao compartilhar o link) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Serviços — Elton Brizola">
+  <meta property="og:description" content="Páginas web, ilustração em bico de pena e xilogravura sob encomenda, em Castro e Ponta Grossa (PR).">
+  <!-- TROQUE pelo endereço completo de uma imagem JPG de capa, ex.: https://eabrizola.github.io/portfolio-elton-brizola/imagens/og-capa.jpg -->
+  <meta property="og:image" content="imagens/og-capa.svg">
+  <meta name="theme-color" content="#c06a45">
+
+  <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO (igual em todas as páginas) ============ -->
+  <header class="cabecalho" id="topo">
+    <div class="cabecalho__inner">
+      <a class="marca" href="index.html">Elton Brizola</a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">
+        <span class="menu-botao__texto">Menu</span>
+      </button>
+
+      <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
+        <a href="projetos.html">Projetos</a>
+        <a href="servicos.html" aria-current="page">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ TOPO DA PÁGINA ============ -->
+    <section class="abertura abertura--pagina">
+      <div class="abertura__inner">
+        <a class="voltar" href="index.html">&larr; Início</a>
+        <h1 class="abertura__titulo">Serviços</h1>
+        <p class="abertura__texto">Do site à gravura: o que posso criar para você ou para o seu projeto cultural.</p>
+      </div>
+      <div class="abertura__blocos" aria-hidden="true">
+        <span class="bloco bloco--verde"></span>
+        <span class="bloco bloco--preto"></span>
+      </div>
+    </section>
+
+    <section class="secao" aria-label="Lista de serviços">
+      <ul class="servicos">
+        <li>
+          <a class="servico" href="contato.html">
+            <svg class="servico__icone" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="4" y="6" width="24" height="16" rx="2"/>
+              <path d="M4 11h24M12 27h8M16 22v5"/>
+            </svg>
+            <span class="servico__nome">Páginas Web</span>
+            <span class="servico__desc">Sites e portfólios para artistas, coletivos e projetos culturais.</span>
+            <span class="servico__link">Pedir orçamento &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="servico" href="galeria.html?filtro=bico-de-pena">
+            <svg class="servico__icone" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M22 4l6 6-14 14-8 2 2-8z"/>
+              <path d="M18 8l6 6M8 18l6 6"/>
+            </svg>
+            <span class="servico__nome">Ilustração</span>
+            <span class="servico__desc">Bico de pena, nanquim e artes de HQ sob encomenda.</span>
+            <span class="servico__link">Ver ilustrações &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="servico servico--escuro" href="galeria.html?filtro=xilogravura">
+            <img class="servico__miniatura" src="imagens/obras/xilo-01.svg" alt="" loading="lazy">
+            <span class="servico__nome">Xilogravura</span>
+            <span class="servico__desc">Gravuras em madeira, tiragens e oficinas.</span>
+            <span class="servico__link">Ver xilogravuras &rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <div class="rodape__inner">
+      <p class="rodape__nome">Elton Andrade Brizola · Castro e Ponta Grossa, PR</p>
+      <ul class="rodape__links">
+        <li><a href="mailto:eabrizola@gmail.com">eabrizola@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/iapoano/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/iapoano/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+      <p class="rodape__direitos">© <span id="ano"></span> Elton Brizola. Todas as imagens são protegidas por direitos autorais.</p>
+    </div>
+  </footer>
+
+  <!-- ============ BOTÃO "AGENDAR CRIAÇÃO" ============
+       O número do WhatsApp é definido no topo do script.js (constante WHATSAPP).
+       Enquanto estiver vazio, o botão abre um e-mail. -->
+  <a class="cta" id="cta" href="mailto:eabrizola@gmail.com?subject=Agendar%20cria%C3%A7%C3%A3o">
+    <svg class="cta__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/>
+      <path d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.2-1.5-2.7-2.7l1-1-1-2z"/>
+    </svg>
+    Agendar Criação
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

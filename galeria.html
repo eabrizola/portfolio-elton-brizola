@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria — Elton Brizola</title>
+  <meta name="description" content="Xilogravuras, desenhos em bico de pena, pinturas a óleo e artes de HQ de Elton Brizola.">
+  <meta name="author" content="Elton Andrade Brizola">
+
+  <!-- Open Graph (pré-visualização ao compartilhar o link) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Galeria — Elton Brizola">
+  <meta property="og:description" content="Xilogravuras, desenhos em bico de pena, pinturas a óleo e artes de HQ de Elton Brizola.">
+  <!-- TROQUE pelo endereço completo de uma imagem JPG de capa, ex.: https://eabrizola.github.io/portfolio-elton-brizola/imagens/og-capa.jpg -->
+  <meta property="og:image" content="imagens/og-capa.svg">
+  <meta name="theme-color" content="#c06a45">
+
+  <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO (igual em todas as páginas) ============ -->
+  <header class="cabecalho" id="topo">
+    <div class="cabecalho__inner">
+      <a class="marca" href="index.html">Elton Brizola</a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">
+        <span class="menu-botao__texto">Menu</span>
+      </button>
+
+      <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
+        <a href="projetos.html">Projetos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html" aria-current="page">Galeria</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ TOPO DA PÁGINA ============ -->
+    <section class="abertura abertura--pagina">
+      <div class="abertura__inner">
+        <a class="voltar" href="index.html">&larr; Início</a>
+        <h1 class="abertura__titulo">Galeria</h1>
+        <p class="abertura__texto">Xilogravura, bico de pena, pintura a óleo e artes de HQ.</p>
+      </div>
+      <div class="abertura__blocos" aria-hidden="true">
+        <span class="bloco bloco--verde"></span>
+        <span class="bloco bloco--preto"></span>
+      </div>
+    </section>
+
+    <section class="secao" aria-label="Obras">
+      <div class="ferramentas">
+        <div class="filtros" role="group" aria-label="Filtrar por técnica">
+          <button type="button" class="filtro ativo" data-filtro="tudo" aria-pressed="true">Tudo</button>
+          <button type="button" class="filtro" data-filtro="xilogravura" aria-pressed="false">Xilogravura</button>
+          <button type="button" class="filtro" data-filtro="bico-de-pena" aria-pressed="false">Bico de Pena</button>
+          <button type="button" class="filtro" data-filtro="pintura-oleo" aria-pressed="false">Pintura a Óleo</button>
+          <button type="button" class="filtro" data-filtro="hq" aria-pressed="false">Artes de HQ</button>
+        </div>
+
+        <label class="busca">
+          <span class="visualmente-oculto">Buscar obras</span>
+          <input type="search" id="busca" placeholder="Buscar por título, técnica, ano…" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="secao__contagem" id="contagem" aria-live="polite"></p>
+      <p class="aviso" id="aviso" hidden></p>
+
+      <!-- As obras são inseridas aqui pelo script.js a partir do obras.json -->
+      <div class="mosaico" id="mosaico"></div>
+
+      <p class="vazio" id="vazio" hidden>Nenhuma obra encontrada para essa busca.</p>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <div class="rodape__inner">
+      <p class="rodape__nome">Elton Andrade Brizola · Castro e Ponta Grossa, PR</p>
+      <ul class="rodape__links">
+        <li><a href="mailto:eabrizola@gmail.com">eabrizola@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/iapoano/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/iapoano/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+      <p class="rodape__direitos">© <span id="ano"></span> Elton Brizola. Todas as imagens são protegidas por direitos autorais.</p>
+    </div>
+  </footer>
+
+  <!-- ============ BOTÃO "AGENDAR CRIAÇÃO" ============
+       O número do WhatsApp é definido no topo do script.js (constante WHATSAPP).
+       Enquanto estiver vazio, o botão abre um e-mail. -->
+  <a class="cta" id="cta" href="mailto:eabrizola@gmail.com?subject=Agendar%20cria%C3%A7%C3%A3o">
+    <svg class="cta__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/>
+      <path d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.2-1.5-2.7-2.7l1-1-1-2z"/>
+    </svg>
+    Agendar Criação
+  </a>
+
+  <!-- ============ LIGHTBOX (obra individual) ============ -->
+  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-titulo" hidden>
+    <button type="button" class="modal__fechar" data-fechar aria-label="Fechar">Fechar</button>
+    <button type="button" class="modal__seta modal__seta--ant" id="lb-anterior" aria-label="Obra anterior">&larr;</button>
+    <button type="button" class="modal__seta modal__seta--prox" id="lb-proxima" aria-label="Próxima obra">&rarr;</button>
+
+    <figure class="lightbox__figura">
+      <div class="lightbox__palco">
+        <img id="lb-imagem" src="" alt="">
+      </div>
+      <figcaption class="lightbox__legenda">
+        <h3 class="lightbox__titulo" id="lb-titulo"></h3>
+        <p class="lightbox__meta" id="lb-meta"></p>
+        <p class="lightbox__descricao" id="lb-descricao"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

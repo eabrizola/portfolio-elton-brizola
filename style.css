@@ -131,7 +131,8 @@ em { font-style: italic; }
   border-bottom: 2px solid transparent;
 }
 .navegacao a:hover,
-.navegacao a.ativo { border-bottom-color: var(--texto); }
+.navegacao a[aria-current="page"] { border-bottom-color: var(--texto); }
+.navegacao a[aria-current="page"] { font-weight: 700; }
 
 .menu-botao {
   display: none;
@@ -218,38 +219,108 @@ em { font-style: italic; }
   color: var(--texto-suave);
 }
 
-/* ---------------- Meus Projetos (carrossel) ---------------- */
+/* ---------------- Topo das páginas internas ---------------- */
 
-.carrossel__setas { display: flex; gap: 8px; }
-.seta {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--borda);
-  background: var(--painel);
-  font-size: 17px;
-  line-height: 1;
-  transition: border-color var(--transicao), background var(--transicao), color var(--transicao);
+.abertura--pagina {
+  padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 7vw, 96px);
 }
-.seta:hover:not([disabled]) { background: var(--texto); color: var(--painel); border-color: var(--texto); }
-.seta[disabled] { opacity: 0.35; cursor: default; }
+.abertura--pagina .abertura__titulo { font-size: clamp(38px, 7vw, 80px); }
+.abertura--pagina .abertura__texto { margin-top: clamp(10px, 1.6vw, 18px); }
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 12px;
+  border: 1.5px solid rgba(23, 23, 23, 0.4);
+  border-radius: 999px;
+  transition: background var(--transicao), border-color var(--transicao);
+}
+.voltar:hover { background: rgba(23, 23, 23, 0.08); border-color: var(--texto); }
+
+/* ---------------- Página inicial: botões para as páginas ---------------- */
+
+.atalhos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.atalho {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: clamp(150px, 16vw, 210px);
+  padding: clamp(16px, 2.4vw, 28px);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  text-decoration: none;
+  transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+.atalho:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra);
+  border-color: transparent;
+}
+.atalho__icone {
+  width: 38px;
+  height: 38px;
+  margin-bottom: auto;
+  fill: none;
+  stroke: var(--terracota);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.atalho__nome {
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: clamp(17px, 1.9vw, 22px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.atalho__desc {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--texto-suave);
+  padding-right: 28px;
+}
+.atalho__seta {
+  position: absolute;
+  top: clamp(16px, 2.4vw, 28px);
+  right: clamp(16px, 2.4vw, 28px);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform var(--transicao);
+}
+.atalho:hover .atalho__seta { transform: translateX(4px); }
+
+.atalho--escuro { background: var(--preto); border-color: var(--preto); color: #fff; }
+.atalho--escuro .atalho__icone { stroke: #fff; }
+.atalho--escuro .atalho__desc { color: rgba(255, 255, 255, 0.72); }
+
+.atalho--terracota { background: var(--terracota); border-color: var(--terracota); }
+.atalho--terracota .atalho__icone { stroke: var(--texto); }
+.atalho--terracota .atalho__desc { color: var(--texto); }
+
+/* ---------------- Meus Projetos ---------------- */
 
 .series {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 4px 0 18px;
-  margin: 0 calc(-1 * var(--margem));
-  padding-inline: var(--margem);
-  scroll-padding-inline: var(--margem);
-  scrollbar-width: thin;
-  scrollbar-color: var(--borda) transparent;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
 }
 
 .serie {
-  flex: 0 0 min(68%, 340px);
-  scroll-snap-align: start;
   background: var(--painel);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
@@ -390,6 +461,16 @@ em { font-style: italic; }
   color: #fff;
 }
 .servico--escuro .servico__desc { color: rgba(255, 255, 255, 0.72); }
+
+.servico__link {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--terracota-escuro);
+}
+.servico--escuro .servico__link { color: #fff; }
+
+.secao__contagem { margin: 0 0 16px; }
 
 /* ---------------- Ferramentas da galeria ---------------- */
 
@@ -859,13 +940,10 @@ body.travado .cta { display: none; }
 
 /* ---------------- Responsivo ---------------- */
 
-@media (min-width: 1001px) {
-  /* No desktop cabem três projetos lado a lado */
-  .serie { flex-basis: calc((100% - 32px) / 3); }
-}
-
 @media (max-width: 1000px) {
   .mosaico { column-count: 2; }
+  .series { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atalhos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -889,17 +967,17 @@ body.travado .cta { display: none; }
     font-size: 17px;
   }
   .navegacao a:hover,
-  .navegacao a.ativo { border-bottom-color: rgba(23, 23, 23, 0.15); font-weight: 700; }
+  .navegacao a[aria-current="page"] { border-bottom-color: rgba(23, 23, 23, 0.15); }
   .navegacao a:last-child { border-bottom: 0; }
 
-  .carrossel__setas { display: none; }
+  .servicos { grid-template-columns: 1fr; gap: 12px; }
+  .servico { min-height: 0; }
 
-  .servicos { gap: 10px; }
-  .servico { padding: 14px; min-height: 132px; }
-  .servico__desc { display: none; }
-  .servico__nome { margin-top: 14px; font-size: 15px; }
-  .servico__icone { width: 32px; height: 32px; }
-  .servico__miniatura { width: 34px; height: 34px; }
+  .atalhos { gap: 10px; }
+  .atalho { padding: 14px; min-height: 140px; }
+  .atalho__icone { width: 32px; height: 32px; }
+  .atalho__nome { margin-top: 14px; }
+  .atalho__seta { top: 14px; right: 14px; }
 
   .sobre,
   .contato { grid-template-columns: 1fr; }
@@ -925,6 +1003,8 @@ body.travado .cta { display: none; }
 
 @media (max-width: 560px) {
   .mosaico { column-count: 1; }
+  .series { grid-template-columns: 1fr; }
+  .atalho__desc { display: none; }
   .busca, .busca input { width: 100%; }
   .leitor__botao { min-width: 0; flex: 1; }
   .leitor__barra { gap: 12px; }

@@ -336,8 +336,8 @@
       return await resposta.json();
     } catch (erro) {
       console.warn('[portfólio] Não foi possível ler obras.json; usando a cópia de reserva.', erro);
-      if (location.protocol === 'file:') {
-        const aviso = $('#aviso');
+      const aviso = $('#aviso');
+      if (location.protocol === 'file:' && aviso) {
         aviso.innerHTML =
           'Você abriu o site direto do computador, então a galeria está usando a cópia de reserva do <code>script.js</code>. ' +
           'Para ver as alterações do <code>obras.json</code>, rode um servidor local na pasta do projeto ' +
@@ -407,6 +407,7 @@
   }
 
   function aplicarFiltros() {
+    if (!mosaico) return;
     const termos = normalizar(estado.busca).split(/\s+/).filter(Boolean);
 
     estado.visiveis = estado.obras.filter((obra) => {
@@ -424,6 +425,19 @@
   }
 
   function iniciarFiltros() {
+    if (!mosaico) return;
+
+    // galeria.html?filtro=xilogravura já abre filtrada (links da página Serviços)
+    const pedido = new URLSearchParams(location.search).get('filtro');
+    if (pedido && $('.filtro[data-filtro="' + pedido + '"]')) {
+      estado.filtro = pedido;
+      $$('.filtro').forEach((b) => {
+        const ativo = b.dataset.filtro === pedido;
+        b.classList.toggle('ativo', ativo);
+        b.setAttribute('aria-pressed', String(ativo));
+      });
+    }
+
     $$('.filtro').forEach((botao) => {
       botao.addEventListener('click', () => {
         $$('.filtro').forEach((b) => {
@@ -542,15 +556,17 @@
     abrirModal(lightbox, origem);
   }
 
-  lb.anterior.addEventListener('click', () => mostrarObra(lb.posicao - 1));
-  lb.proxima.addEventListener('click', () => mostrarObra(lb.posicao + 1));
+  if (lightbox) {
+    lb.anterior.addEventListener('click', () => mostrarObra(lb.posicao - 1));
+    lb.proxima.addEventListener('click', () => mostrarObra(lb.posicao + 1));
 
-  // Clicar no fundo (fora da imagem) fecha
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox || e.target.classList.contains('lightbox__palco')) fecharModal();
-  });
+    // Clicar no fundo (fora da imagem) fecha
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox__palco')) fecharModal();
+    });
 
-  aoDeslizar(lightbox, () => mostrarObra(lb.posicao - 1), () => mostrarObra(lb.posicao + 1));
+    aoDeslizar(lightbox, () => mostrarObra(lb.posicao - 1), () => mostrarObra(lb.posicao + 1));
+  }
 
   /* =======================================================
      QUADRINHOS — cartões das séries
@@ -558,6 +574,7 @@
 
   function renderizarSeries() {
     const container = $('#series');
+    if (!container) return;
     const frag = document.createDocumentFragment();
 
     estado.quadrinhos.forEach((serie, i) => {
@@ -655,8 +672,6 @@
     preCarregar([indice + 1, indice - 1]);
   }
 
-  lt.imagem.addEventListener('load', () => lt.imagem.classList.remove('trocando'));
-  lt.imagem.addEventListener('error', () => lt.imagem.classList.remove('trocando'));
 
   function abrirLeitor(indiceSerie, origem) {
     const serie = estado.quadrinhos[indiceSerie];
@@ -671,16 +686,21 @@
   const paginaAnterior = () => lt.serie && mostrarPagina(lt.pagina - 1);
   const proximaPagina = () => lt.serie && mostrarPagina(lt.pagina + 1);
 
-  lt.anterior.addEventListener('click', paginaAnterior);
-  lt.proxima.addEventListener('click', proximaPagina);
+  if (leitor) {
+    lt.imagem.addEventListener('load', () => lt.imagem.classList.remove('trocando'));
+    lt.imagem.addEventListener('error', () => lt.imagem.classList.remove('trocando'));
 
-  // Clique na metade esquerda volta; na metade direita avança
-  lt.palco.addEventListener('click', (e) => {
-    const r = lt.palco.getBoundingClientRect();
-    if (e.clientX - r.left < r.width / 2) paginaAnterior(); else proximaPagina();
-  });
+    lt.anterior.addEventListener('click', paginaAnterior);
+    lt.proxima.addEventListener('click', proximaPagina);
 
-  aoDeslizar(lt.palco, paginaAnterior, proximaPagina);
+    // Clique na metade esquerda volta; na metade direita avança
+    lt.palco.addEventListener('click', (e) => {
+      const r = lt.palco.getBoundingClientRect();
+      if (e.clientX - r.left < r.width / 2) paginaAnterior(); else proximaPagina();
+    });
+
+    aoDeslizar(lt.palco, paginaAnterior, proximaPagina);
+  }
 
   /* ---------------- Teclado (ambos os modais) ---------------- */
 
@@ -718,52 +738,12 @@
       $('.menu-botao__texto').textContent = 'Menu';
     }));
 
-    // Destaca no menu a seção visível
-    if ('IntersectionObserver' in window) {
-      const links = $$('a', nav);
-      const obs = new IntersectionObserver((entradas) => {
-        entradas.forEach((ent) => {
-          if (!ent.isIntersecting) return;
-          links.forEach((l) => l.classList.toggle('ativo', l.getAttribute('href') === '#' + ent.target.id));
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      $$('main .secao').forEach((s) => obs.observe(s));
-    }
+    // A página atual já vem marcada no HTML com aria-current="page"
   }
 
   /* =======================================================
-     CARROSSEL "MEUS PROJETOS", ATALHOS DOS SERVIÇOS, CTA
+     BOTÃO "AGENDAR CRIAÇÃO" E CABEÇALHO
      ======================================================= */
-
-  function iniciarCarrossel() {
-    const trilho = $('#series');
-    const setas = $$('[data-rolar]');
-
-    function atualizarSetas() {
-      const fim = trilho.scrollWidth - trilho.clientWidth - 2;
-      setas.forEach((s) => {
-        s.disabled = Number(s.dataset.rolar) < 0 ? trilho.scrollLeft <= 2 : trilho.scrollLeft >= fim;
-      });
-    }
-
-    setas.forEach((s) => s.addEventListener('click', () => {
-      const cartao = $('.serie', trilho);
-      const passo = cartao ? cartao.getBoundingClientRect().width + 16 : trilho.clientWidth * 0.8;
-      trilho.scrollBy({ left: passo * Number(s.dataset.rolar), behavior: 'smooth' });
-    }));
-
-    trilho.addEventListener('scroll', atualizarSetas, { passive: true });
-    window.addEventListener('resize', atualizarSetas);
-    return atualizarSetas;
-  }
-
-  function iniciarServicos() {
-    // "Ilustração" e "Xilogravura" levam à galeria já filtrada
-    $$('[data-atalho-filtro]').forEach((link) => link.addEventListener('click', () => {
-      const botao = $('.filtro[data-filtro="' + link.dataset.atalhoFiltro + '"]');
-      if (botao) botao.click();
-    }));
-  }
 
   function iniciarCta() {
     const numero = WHATSAPP.replace(/\D/g, '');
@@ -789,10 +769,11 @@
     $('#ano').textContent = new Date().getFullYear();
     iniciarNavegacao();
     iniciarFiltros();
-    iniciarServicos();
     iniciarCta();
     iniciarCabecalho();
-    const atualizarSetas = iniciarCarrossel();
+
+    // Só a Galeria e os Projetos precisam dos dados das obras
+    if (!mosaico && !$('#series')) return;
 
     const dados = await carregarDados();
     estado.obras = prepararObras(dados.obras);
@@ -800,9 +781,6 @@
 
     aplicarFiltros();
     renderizarSeries();
-    atualizarSetas();
-    // As capas carregam depois; recalcula quando terminarem
-    $$('#series img').forEach((im) => im.addEventListener('load', atualizarSetas, { once: true }));
   }
 
   iniciar();

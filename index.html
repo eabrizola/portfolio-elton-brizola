@@ -10,8 +10,8 @@
   <!-- Open Graph (pré-visualização ao compartilhar o link) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Elton Brizola — Portfólio Digital">
-  <meta property="og:description" content="Criação web, ilustração, xilogravura, pintura a óleo e quadrinhos. Castro e Ponta Grossa, Campos Gerais do Paraná.">
-  <!-- TROQUE pelo endereço completo de uma imagem de capa quando o domínio estiver ativo, ex.: https://seudominio.com.br/imagens/og-capa.jpg -->
+  <meta property="og:description" content="Portfólio de Elton Andrade Brizola (@iapoano), artista plástico, quadrinista, criador web, iluminador cênico e produtor cultural em Castro e Ponta Grossa, Campos Gerais do Paraná.">
+  <!-- TROQUE pelo endereço completo de uma imagem JPG de capa, ex.: https://eabrizola.github.io/portfolio-elton-brizola/imagens/og-capa.jpg -->
   <meta property="og:image" content="imagens/og-capa.svg">
   <meta name="theme-color" content="#c06a45">
 
@@ -26,21 +26,21 @@
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- ============ CABEÇALHO FIXO ============ -->
+  <!-- ============ CABEÇALHO (igual em todas as páginas) ============ -->
   <header class="cabecalho" id="topo">
     <div class="cabecalho__inner">
-      <a class="marca" href="#inicio" aria-label="Elton Brizola — início">Elton Brizola</a>
+      <a class="marca" href="index.html" aria-current="page">Elton Brizola</a>
 
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">
         <span class="menu-botao__texto">Menu</span>
       </button>
 
       <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
-        <a href="#projetos">Projetos</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#contato">Contato</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
       </nav>
     </div>
   </header>
@@ -64,190 +64,81 @@
       </div>
     </section>
 
-    <!-- ============ MEUS PROJETOS (séries de quadrinhos) ============ -->
-    <section class="secao" id="projetos" aria-labelledby="titulo-projetos">
+    <!-- ============ BOTÕES PARA AS PÁGINAS ============ -->
+    <section class="secao" aria-labelledby="titulo-explorar">
       <div class="secao__cabeca">
-        <div>
-          <h2 class="secao__titulo" id="titulo-projetos">Meus Projetos</h2>
-          <p class="secao__nota">Quadrinhos e séries autorais. Toque na capa para ler.</p>
-        </div>
-        <div class="carrossel__setas">
-          <button type="button" class="seta" data-rolar="-1" aria-label="Projetos anteriores">&larr;</button>
-          <button type="button" class="seta" data-rolar="1" aria-label="Próximos projetos">&rarr;</button>
-        </div>
+        <h2 class="secao__titulo" id="titulo-explorar">Explore</h2>
       </div>
 
-      <!-- As séries são inseridas aqui pelo script.js (chave "quadrinhos" do obras.json) -->
-      <div class="series" id="series"></div>
-    </section>
-
-    <!-- ============ SERVIÇOS ============ -->
-    <section class="secao" id="servicos" aria-labelledby="titulo-servicos">
-      <div class="secao__cabeca">
-        <h2 class="secao__titulo" id="titulo-servicos">Serviços</h2>
-      </div>
-
-      <ul class="servicos">
+      <ul class="atalhos">
         <li>
-          <a class="servico" href="#contato">
-            <svg class="servico__icone" viewBox="0 0 32 32" aria-hidden="true">
-              <rect x="4" y="6" width="24" height="16" rx="2"/>
-              <path d="M4 11h24M12 27h8M16 22v5"/>
+          <a class="atalho atalho--escuro" href="projetos.html">
+            <svg class="atalho__icone" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M5 7h9a3 3 0 0 1 3 3v16a2 2 0 0 0-2-2H5zM27 7h-9a3 3 0 0 0-3 3v16a2 2 0 0 1 2-2h10z"/>
             </svg>
-            <span class="servico__nome">Páginas Web</span>
-            <span class="servico__desc">Sites e portfólios para artistas e projetos culturais</span>
+            <span class="atalho__nome">Meus Projetos</span>
+            <span class="atalho__desc">Quadrinhos e séries autorais para ler online</span>
+            <span class="atalho__seta" aria-hidden="true">&rarr;</span>
           </a>
         </li>
         <li>
-          <a class="servico" href="#galeria" data-atalho-filtro="bico-de-pena">
-            <svg class="servico__icone" viewBox="0 0 32 32" aria-hidden="true">
+          <a class="atalho" href="galeria.html">
+            <svg class="atalho__icone" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="4" y="5" width="24" height="22" rx="2"/>
+              <circle cx="12" cy="12" r="2.5"/>
+              <path d="M4 23l7-7 5 5 4-4 8 8"/>
+            </svg>
+            <span class="atalho__nome">Galeria</span>
+            <span class="atalho__desc">Xilogravura, bico de pena, óleo e artes de HQ</span>
+            <span class="atalho__seta" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho" href="servicos.html">
+            <svg class="atalho__icone" viewBox="0 0 32 32" aria-hidden="true">
               <path d="M22 4l6 6-14 14-8 2 2-8z"/>
-              <path d="M18 8l6 6M8 18l6 6"/>
+              <path d="M18 8l6 6"/>
             </svg>
-            <span class="servico__nome">Ilustração</span>
-            <span class="servico__desc">Bico de pena, nanquim e artes de HQ sob encomenda</span>
+            <span class="atalho__nome">Serviços</span>
+            <span class="atalho__desc">Páginas web, ilustração e xilogravura sob encomenda</span>
+            <span class="atalho__seta" aria-hidden="true">&rarr;</span>
           </a>
         </li>
         <li>
-          <a class="servico servico--escuro" href="#galeria" data-atalho-filtro="xilogravura">
-            <img class="servico__miniatura" src="imagens/obras/xilo-01.svg" alt="" loading="lazy">
-            <span class="servico__nome">Xilogravura</span>
-            <span class="servico__desc">Gravuras em madeira, tiragens e oficinas</span>
+          <a class="atalho" href="sobre.html">
+            <svg class="atalho__icone" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="11" r="5"/>
+              <path d="M6 27c1.5-5 5.4-8 10-8s8.5 3 10 8"/>
+            </svg>
+            <span class="atalho__nome">Sobre</span>
+            <span class="atalho__desc">Trajetória, exposições e formação</span>
+            <span class="atalho__seta" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho" href="contato.html">
+            <svg class="atalho__icone" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="4" y="7" width="24" height="18" rx="2"/>
+              <path d="M4 9l12 9 12-9"/>
+            </svg>
+            <span class="atalho__nome">Contato</span>
+            <span class="atalho__desc">E-mail e redes para encomendas e projetos</span>
+            <span class="atalho__seta" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho atalho--terracota" href="https://www.instagram.com/iapoano/" target="_blank" rel="noopener">
+            <svg class="atalho__icone" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="5" y="5" width="22" height="22" rx="6"/>
+              <circle cx="16" cy="16" r="5"/>
+              <circle cx="22.5" cy="9.5" r="0.8"/>
+            </svg>
+            <span class="atalho__nome">Instagram</span>
+            <span class="atalho__desc">@iapoano — processos e novidades</span>
+            <span class="atalho__seta" aria-hidden="true">&nearr;</span>
           </a>
         </li>
       </ul>
-    </section>
-
-    <!-- ============ GALERIA ============ -->
-    <section class="secao" id="galeria" aria-labelledby="titulo-galeria">
-      <div class="secao__cabeca">
-        <h2 class="secao__titulo" id="titulo-galeria">Galeria</h2>
-        <p class="secao__contagem" id="contagem" aria-live="polite"></p>
-      </div>
-
-      <div class="ferramentas">
-        <div class="filtros" role="group" aria-label="Filtrar por técnica">
-          <button type="button" class="filtro ativo" data-filtro="tudo" aria-pressed="true">Tudo</button>
-          <button type="button" class="filtro" data-filtro="xilogravura" aria-pressed="false">Xilogravura</button>
-          <button type="button" class="filtro" data-filtro="bico-de-pena" aria-pressed="false">Bico de Pena</button>
-          <button type="button" class="filtro" data-filtro="pintura-oleo" aria-pressed="false">Pintura a Óleo</button>
-          <button type="button" class="filtro" data-filtro="hq" aria-pressed="false">Artes de HQ</button>
-        </div>
-
-        <label class="busca">
-          <span class="visualmente-oculto">Buscar obras</span>
-          <input type="search" id="busca" placeholder="Buscar por título, técnica, ano…" autocomplete="off">
-        </label>
-      </div>
-
-      <p class="aviso" id="aviso" hidden></p>
-
-      <!-- As obras são inseridas aqui pelo script.js a partir do obras.json -->
-      <div class="mosaico" id="mosaico"></div>
-
-      <p class="vazio" id="vazio" hidden>Nenhuma obra encontrada para essa busca.</p>
-    </section>
-
-    <!-- ============ SOBRE ============ -->
-    <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
-      <div class="secao__cabeca">
-        <h2 class="secao__titulo" id="titulo-sobre">Sobre</h2>
-      </div>
-
-      <div class="sobre">
-        <figure class="sobre__retrato">
-          <!-- TROQUE pelo nome real da sua foto na pasta imagens/, ex.: imagens/elton-retrato.jpg -->
-          <img src="imagens/retrato.svg" alt="Retrato de Elton Brizola" loading="lazy">
-        </figure>
-
-        <div class="sobre__texto">
-          <p class="sobre__lead">
-            Elton Andrade Brizola, o <em>@iapoano</em>, é artista plástico, quadrinista,
-            iluminador cênico e produtor cultural nos Campos Gerais do Paraná,
-            com atuação em Castro e Ponta Grossa.
-          </p>
-          <p>
-            Nas artes plásticas, trabalha com pintura a óleo, xilogravura, bico de pena com nanquim
-            e serigrafia. Entre suas séries está <em>Penso logo existo</em>, e entre suas colaborações
-            com o patrimônio local estão os postais paranistas do Museu do Tropeiro.
-          </p>
-          <p>
-            Nos quadrinhos, desenvolve narrativas ligadas à história e à paisagem dos Campos Gerais:
-            o faroeste fantástico <em>Tropeiros de Aço</em>, o romance gráfico histórico
-            <em>Capão Alto, 1864</em> e a fábula <em>Sapolis</em>.
-          </p>
-          <p>
-            Como iluminador cênico e produtor cultural, atua junto à Casa da Cultura Emília Erichsen,
-            em exposições, publicações educativas e oficinas de formação.
-            É graduado em História e Pedagogia pela UniCesumar.
-          </p>
-        </div>
-      </div>
-
-      <div class="trajetoria" aria-labelledby="titulo-trajetoria">
-        <h3 class="trajetoria__titulo" id="titulo-trajetoria">Trajetória</h3>
-
-        <!-- Edite livremente os itens abaixo; adicione anos quando quiser -->
-        <dl class="trajetoria__lista">
-          <div class="trajetoria__grupo">
-            <dt>Artes plásticas</dt>
-            <dd>Pintura a óleo, xilogravura, bico de pena e serigrafia</dd>
-            <dd>Série <em>Penso logo existo</em></dd>
-            <dd>Postais paranistas — Museu do Tropeiro</dd>
-          </div>
-          <div class="trajetoria__grupo">
-            <dt>Exposições</dt>
-            <dd><em>Pinheiros em Contraste</em></dd>
-            <dd><em>Entre Silêncios e Matérias</em></dd>
-          </div>
-          <div class="trajetoria__grupo">
-            <dt>Quadrinhos</dt>
-            <dd><em>Tropeiros de Aço</em></dd>
-            <dd><em>Capão Alto, 1864</em></dd>
-            <dd><em>Sapolis</em></dd>
-          </div>
-          <div class="trajetoria__grupo">
-            <dt>Produção cultural</dt>
-            <dd>Casa da Cultura Emília Erichsen</dd>
-            <dd>Cartilhas patrimoniais</dd>
-            <dd>Oficina <em>Buh Zine</em></dd>
-            <dd>Iluminação cênica</dd>
-          </div>
-          <div class="trajetoria__grupo">
-            <dt>Formação</dt>
-            <dd>História — UniCesumar</dd>
-            <dd>Pedagogia — UniCesumar</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ============ CONTATO ============ -->
-    <section class="secao" id="contato" aria-labelledby="titulo-contato">
-      <div class="secao__cabeca">
-        <h2 class="secao__titulo" id="titulo-contato">Contato</h2>
-      </div>
-
-      <div class="contato">
-        <p class="contato__texto">
-          Para sites, encomendas, exposições, oficinas, iluminação de espetáculos ou projetos culturais,
-          fale comigo:
-        </p>
-        <ul class="contato__lista">
-          <li>
-            <span class="contato__rotulo">E-mail</span>
-            <a href="mailto:eabrizola@gmail.com">eabrizola@gmail.com</a>
-          </li>
-          <li>
-            <span class="contato__rotulo">Instagram</span>
-            <a href="https://www.instagram.com/iapoano/" target="_blank" rel="noopener">@iapoano</a>
-          </li>
-          <li>
-            <span class="contato__rotulo">Facebook</span>
-            <a href="https://www.facebook.com/iapoano/" target="_blank" rel="noopener">/iapoano</a>
-          </li>
-        </ul>
-      </div>
     </section>
   </main>
 
@@ -274,42 +165,6 @@
     </svg>
     Agendar Criação
   </a>
-
-  <!-- ============ LIGHTBOX (obra individual) ============ -->
-  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-titulo" hidden>
-    <button type="button" class="modal__fechar" data-fechar aria-label="Fechar">Fechar</button>
-    <button type="button" class="modal__seta modal__seta--ant" id="lb-anterior" aria-label="Obra anterior">&larr;</button>
-    <button type="button" class="modal__seta modal__seta--prox" id="lb-proxima" aria-label="Próxima obra">&rarr;</button>
-
-    <figure class="lightbox__figura">
-      <div class="lightbox__palco">
-        <img id="lb-imagem" src="" alt="">
-      </div>
-      <figcaption class="lightbox__legenda">
-        <h3 class="lightbox__titulo" id="lb-titulo"></h3>
-        <p class="lightbox__meta" id="lb-meta"></p>
-        <p class="lightbox__descricao" id="lb-descricao"></p>
-      </figcaption>
-    </figure>
-  </div>
-
-  <!-- ============ LEITOR SEQUENCIAL DE QUADRINHOS ============ -->
-  <div class="modal leitor" id="leitor" role="dialog" aria-modal="true" aria-labelledby="leitor-titulo" hidden>
-    <div class="leitor__barra">
-      <h3 class="leitor__titulo" id="leitor-titulo"></h3>
-      <p class="leitor__contador" id="leitor-contador" aria-live="polite"></p>
-      <button type="button" class="modal__fechar modal__fechar--barra" data-fechar aria-label="Fechar leitor">Fechar</button>
-    </div>
-
-    <div class="leitor__palco" id="leitor-palco">
-      <img id="leitor-imagem" src="" alt="">
-    </div>
-
-    <div class="leitor__controles">
-      <button type="button" class="leitor__botao" id="leitor-anterior">&larr; Anterior</button>
-      <button type="button" class="leitor__botao" id="leitor-proxima">Próxima &rarr;</button>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>
