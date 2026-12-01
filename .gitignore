@@ -1,0 +1,6 @@
+# Referências e arquivos locais que não vão para o site
+Captura de tela*.png
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

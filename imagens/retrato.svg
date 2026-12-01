@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+<defs><pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#999" stroke-width="1"/></pattern></defs>
+<rect width="600" height="750" fill="#f3f3f1"/>
+<rect x="36" y="45" width="528" height="660" fill="url(#p)" opacity="0.9"/>
+
+<rect x="84.00000000000001" y="322.2" width="432" height="99" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="300" y="375" text-anchor="middle" font-family="Georgia, serif" font-size="33" fill="#181818">Seu retrato</text>
+<text x="300" y="406.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#6b6b6b">imagens/retrato.svg</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs><pattern id="p" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#8a7a66"/></pattern></defs>
+<rect width="600" height="800" fill="#f3f3f1"/>
+<rect x="36" y="48" width="528" height="704" fill="url(#p)" opacity="0.9"/>
+
+<rect x="84.00000000000001" y="347.2" width="432" height="99" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="300" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="33" fill="#181818">Substituir imagem</text>
+<text x="300" y="431.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#6b6b6b">imagens/obras/oleo-01.svg</text>
+</svg>

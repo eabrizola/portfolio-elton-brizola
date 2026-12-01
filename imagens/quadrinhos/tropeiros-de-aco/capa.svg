@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+<defs><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="14" stroke="#2a2a2a" stroke-width="5"/></pattern></defs>
+<rect width="800" height="1200" fill="#f3f3f1"/>
+<rect x="48" y="72" width="704" height="1056" fill="url(#p)" opacity="0.9"/>
+
+<rect x="112.00000000000001" y="529.6" width="576" height="132" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="400" y="600" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#181818">Tropeiros de Aço</text>
+<text x="400" y="641.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#6b6b6b">capa — imagens/quadrinhos/tropeiros-de-aco/capa.svg</text>
+</svg>

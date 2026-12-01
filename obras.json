@@ -1,0 +1,196 @@
+{
+  "_instrucoes": [
+    "COMO EDITAR ESTE ARQUIVO:",
+    "1. Coloque suas imagens na pasta imagens/ (ex.: imagens/obras/pinheiro-xilo.jpg).",
+    "2. Em cada obra, troque o campo 'imagem' pelo caminho real do arquivo.",
+    "3. 'categoria' precisa ser exatamente um destes: xilogravura, bico-de-pena, pintura-oleo, hq.",
+    "4. Nos quadrinhos, 'paginas' é a lista de páginas em ordem de leitura; adicione ou remova linhas à vontade.",
+    "5. Os arquivos .svg atuais são apenas marcadores provisórios — pode apagá-los depois de trocar.",
+    "6. Depois de editar aqui, copie o mesmo conteúdo para OBRAS_RESERVA no script.js (só serve para abrir o site direto do computador, sem servidor)."
+  ],
+
+  "obras": [
+    {
+      "id": "pinheiros-em-contraste-i",
+      "titulo": "Pinheiros em Contraste I",
+      "categoria": "xilogravura",
+      "tecnica": "Xilogravura sobre papel",
+      "dimensoes": "30 × 42 cm",
+      "ano": "2024",
+      "imagem": "imagens/obras/xilo-01.svg",
+      "descricao": "Araucárias dos Campos Gerais em matriz de madeira.",
+      "tags": ["araucária", "pinheiro", "paisagem", "campos gerais", "exposição"]
+    },
+    {
+      "id": "tropeiro-na-invernada",
+      "titulo": "Tropeiro na Invernada",
+      "categoria": "xilogravura",
+      "tecnica": "Xilogravura sobre papel de arroz",
+      "dimensoes": "40 × 30 cm",
+      "ano": "2023",
+      "imagem": "imagens/obras/xilo-02.svg",
+      "descricao": "",
+      "tags": ["tropeirismo", "castro", "cavalo", "história"]
+    },
+    {
+      "id": "penso-logo-existo-01",
+      "titulo": "Penso logo existo, nº 1",
+      "categoria": "bico-de-pena",
+      "tecnica": "Bico de pena e nanquim sobre papel",
+      "dimensoes": "21 × 29,7 cm",
+      "ano": "2022",
+      "imagem": "imagens/obras/pena-01.svg",
+      "descricao": "Da série Penso logo existo.",
+      "tags": ["penso logo existo", "série", "nanquim", "retrato"]
+    },
+    {
+      "id": "penso-logo-existo-02",
+      "titulo": "Penso logo existo, nº 2",
+      "categoria": "bico-de-pena",
+      "tecnica": "Bico de pena e nanquim sobre papel",
+      "dimensoes": "21 × 29,7 cm",
+      "ano": "2022",
+      "imagem": "imagens/obras/pena-02.svg",
+      "descricao": "Da série Penso logo existo.",
+      "tags": ["penso logo existo", "série", "nanquim"]
+    },
+    {
+      "id": "postal-paranista-museu-do-tropeiro",
+      "titulo": "Postal Paranista — Museu do Tropeiro",
+      "categoria": "bico-de-pena",
+      "tecnica": "Bico de pena e nanquim",
+      "dimensoes": "15 × 10 cm",
+      "ano": "2023",
+      "imagem": "imagens/obras/pena-03.svg",
+      "descricao": "Série de postais paranistas para o Museu do Tropeiro, em Castro.",
+      "tags": ["postal", "paranismo", "museu do tropeiro", "castro", "patrimônio"]
+    },
+    {
+      "id": "entre-silencios-e-materias",
+      "titulo": "Entre Silêncios e Matérias",
+      "categoria": "pintura-oleo",
+      "tecnica": "Óleo sobre tela",
+      "dimensoes": "60 × 80 cm",
+      "ano": "2024",
+      "imagem": "imagens/obras/oleo-01.svg",
+      "descricao": "Obra exposta em Entre Silêncios e Matérias.",
+      "tags": ["exposição", "natureza-morta", "tela"]
+    },
+    {
+      "id": "campo-ao-entardecer",
+      "titulo": "Campo ao Entardecer",
+      "categoria": "pintura-oleo",
+      "tecnica": "Óleo sobre tela",
+      "dimensoes": "100 × 50 cm",
+      "ano": "2023",
+      "imagem": "imagens/obras/oleo-02.svg",
+      "descricao": "",
+      "tags": ["paisagem", "campos gerais", "ponta grossa"]
+    },
+    {
+      "id": "retrato-de-atelie",
+      "titulo": "Retrato de Ateliê",
+      "categoria": "pintura-oleo",
+      "tecnica": "Óleo sobre madeira",
+      "dimensoes": "40 × 50 cm",
+      "ano": "2021",
+      "imagem": "imagens/obras/oleo-03.svg",
+      "descricao": "",
+      "tags": ["retrato", "figura"]
+    },
+    {
+      "id": "tropeiros-de-aco-ilustracao",
+      "titulo": "Tropeiros de Aço — Cerne",
+      "categoria": "hq",
+      "tecnica": "Nanquim e cor digital",
+      "dimensoes": "Arte de capa",
+      "ano": "2025",
+      "imagem": "imagens/obras/hq-01.svg",
+      "descricao": "Sebastião \"Cerne\" / Gõrã, protagonista de Tropeiros de Aço.",
+      "tags": ["tropeiros de aço", "weird west", "caminho do viamão", "personagem"]
+    },
+    {
+      "id": "capao-alto-estudo",
+      "titulo": "Capão Alto, 1864 — Estudo de página",
+      "categoria": "hq",
+      "tecnica": "Nanquim sobre papel",
+      "dimensoes": "29,7 × 42 cm",
+      "ano": "2025",
+      "imagem": "imagens/obras/hq-02.svg",
+      "descricao": "Estudo para o romance gráfico Capão Alto, 1864.",
+      "tags": ["capão alto", "castro", "história", "preto e branco", "romance gráfico"]
+    },
+    {
+      "id": "sapolis-seo-jonas",
+      "titulo": "Sapolis — Seo Jonas",
+      "categoria": "hq",
+      "tecnica": "Aquarela e nanquim",
+      "dimensoes": "21 × 21 cm",
+      "ano": "2024",
+      "imagem": "imagens/obras/hq-03.svg",
+      "descricao": "Personagem da fábula Sapolis, inspirada na Cidade Sapo.",
+      "tags": ["sapolis", "cidade sapo", "fábula", "personagem"]
+    },
+    {
+      "id": "buh-zine",
+      "titulo": "Buh Zine",
+      "categoria": "hq",
+      "tecnica": "Serigrafia e fotocópia",
+      "dimensoes": "14 × 21 cm",
+      "ano": "2023",
+      "imagem": "imagens/obras/hq-04.svg",
+      "descricao": "Material da oficina Buh Zine.",
+      "tags": ["zine", "oficina", "serigrafia", "publicação independente"]
+    }
+  ],
+
+  "quadrinhos": [
+    {
+      "id": "tropeiros-de-aco",
+      "titulo": "Tropeiros de Aço",
+      "subtitulo": "Weird West · Caminho do Viamão, século XIX",
+      "sinopse": "Um faroeste fantástico pelas trilhas do Caminho do Viamão, onde tropas, lendas e metal se cruzam nos campos do sul.",
+      "personagens": ["Sebastião \"Cerne\" / Gõrã", "Chico \"Léguas\"", "Mariana \"Pé-de-Vento\"", "Bento Enxofre", "Kóko", "Vẽnh", "Coronel Viriato de Gusmão"],
+      "capa": "imagens/quadrinhos/tropeiros-de-aco/capa.svg",
+      "paginas": [
+        "imagens/quadrinhos/tropeiros-de-aco/pagina-01.svg",
+        "imagens/quadrinhos/tropeiros-de-aco/pagina-02.svg",
+        "imagens/quadrinhos/tropeiros-de-aco/pagina-03.svg",
+        "imagens/quadrinhos/tropeiros-de-aco/pagina-04.svg",
+        "imagens/quadrinhos/tropeiros-de-aco/pagina-05.svg",
+        "imagens/quadrinhos/tropeiros-de-aco/pagina-06.svg"
+      ]
+    },
+    {
+      "id": "capao-alto-1864",
+      "titulo": "Capão Alto, 1864",
+      "subtitulo": "Romance gráfico histórico · preto e branco",
+      "sinopse": "A resistência na Fazenda Capão Alto, em Castro, contada em preto e branco a partir das vidas de quem a viveu.",
+      "personagens": ["Profina", "Feliciano"],
+      "capa": "imagens/quadrinhos/capao-alto-1864/capa.svg",
+      "paginas": [
+        "imagens/quadrinhos/capao-alto-1864/pagina-01.svg",
+        "imagens/quadrinhos/capao-alto-1864/pagina-02.svg",
+        "imagens/quadrinhos/capao-alto-1864/pagina-03.svg",
+        "imagens/quadrinhos/capao-alto-1864/pagina-04.svg",
+        "imagens/quadrinhos/capao-alto-1864/pagina-05.svg",
+        "imagens/quadrinhos/capao-alto-1864/pagina-06.svg"
+      ]
+    },
+    {
+      "id": "sapolis",
+      "titulo": "Sapolis",
+      "subtitulo": "Fábula · identidade local",
+      "sinopse": "Uma fábula sobre memória e pertencimento, inspirada na \"Cidade Sapo\" e em seus moradores.",
+      "personagens": ["Seo Jonas", "Cris", "Nhô Nenê", "Prof. Emília"],
+      "capa": "imagens/quadrinhos/sapolis/capa.svg",
+      "paginas": [
+        "imagens/quadrinhos/sapolis/pagina-01.svg",
+        "imagens/quadrinhos/sapolis/pagina-02.svg",
+        "imagens/quadrinhos/sapolis/pagina-03.svg",
+        "imagens/quadrinhos/sapolis/pagina-04.svg",
+        "imagens/quadrinhos/sapolis/pagina-05.svg"
+      ]
+    }
+  ]
+}
